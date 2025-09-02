@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriConnect - Connecting Farmers</title>
+    <link rel="stylesheet" href="styles.css">
+    <meta name="theme-color" content="#14532d">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-seedling"></i>
+                <span>AgriConnect</span>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="#home" class="nav-link active" data-section="home">Home</a>
+                <a href="#prices" class="nav-link" data-section="prices">Prices</a>
+                <a href="#tips" class="nav-link" data-section="tips">Tips</a>
+                <a href="#marketplace" class="nav-link" data-section="marketplace">Marketplace</a>
+                <a href="#reminders" class="nav-link" data-section="reminders">Reminders</a>
+                <a href="#auth" class="nav-link" data-section="auth">Login or Sign Up</a>
+            </div>
+            <div class="nav-toggle" id="nav-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>🌱 AgriConnect</h1>
+                    <p class="hero-subtitle">Connecting Small-Scale Farmers in Kenya</p>
+                    <p class="hero-description">
+                        Buy and sell agricultural produtcs, share commodity prices, access expert agronomy tips, and make better farming decisions. 
+                        Enhance productivity and increase your profits.
+                    </p>
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Real-time Prices</span>
+                        </div>
+                        <div class="stat">
+                            <i class="fas fa-lightbulb"></i>
+                            <span>Expert Tips</span>
+                        </div>
+                        <div class="stat">
+                            <i class="fas fa-users"></i>
+                            <span>Community</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Login Section -->
+        <section id="auth" class="section">
+            <div class="container">
+                <h2>Sign Up</h2>
+                <form id="signup-form">
+                  <input type="text" id="signup-username" placeholder="Username" required><br>
+                  <input type="email" id="signup-email" placeholder="Email" required><br>
+                  <input type="password" id="signup-password" placeholder="Password" required><br>
+                  <button type="submit">Sign Up</button>
+                </form>
+
+                <h2>Log In</h2>
+                <form id="login-form">
+                  <input type="text" id="login-username" placeholder="Username" required><br>
+                  <input type="password" id="login-password" placeholder="Password" required><br>
+                  <button type="submit">Log In</button>
+                </form>
+              </div>
+            </div>
+        </section>
+          
+
+        <!-- Prices Section -->
+        <section id="prices" class="section">
+            <div class="container">
+                <h2><i class="fas fa-chart-line"></i> Commodity Prices</h2>
+                
+                <!-- Price Filters -->
+                <div class="filters">
+                    <div class="filter-group">
+                        <label for="commodity-filter">Commodity:</label>
+                        <select id="commodity-filter">
+                            <option value="">All Commodities</option>
+                            <option value="maize">Maize</option>
+                            <option value="beans">Beans</option>
+                            <option value="rice">Rice</option>
+                            <option value="wheat">Wheat</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="region-filter">Region:</label>
+                        <select id="region-filter">
+                            <option value="">All Regions</option>
+                            <option value="Kiambu">Kiambu</option>
+                            <option value="Nakuru">Nakuru</option>
+                            <option value="Meru">Meru</option>
+                            <option value="Kisumu">Kisumu</option>
+                        </select>
+                    </div>
+                    <button id="filter-prices" class="btn btn-primary">
+                        <i class="fas fa-search"></i> Filter Prices
+                    </button>
+                </div>
+
+                <!-- Price Statistics -->
+                <div class="price-stats" id="price-stats">
+                    <div class="stat-card">
+                        <h3>Average Price</h3>
+                        <div class="stat-value" id="avg-price">-</div>
+                        <div class="stat-label">Last 7 days</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Highest Price</h3>
+                        <div class="stat-value" id="max-price">-</div>
+                        <div class="stat-label">Last 7 days</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Lowest Price</h3>
+                        <div class="stat-value" id="min-price">-</div>
+                        <div class="stat-label">Last 7 days</div>
+                    </div>
+                </div>
+
+                <!-- Price Reports -->
+                <div class="price-reports" id="price-reports">
+                    <div class="loading" id="prices-loading">
+                        <i class="fas fa-spinner fa-spin"></i> Loading prices...
+                    </div>
+                </div>
+
+                <!-- Submit Price Form -->
+                <div class="submit-price">
+                    <h3><i class="fas fa-plus"></i> Submit New Price</h3>
+                    <form id="price-form" class="form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="price-commodity">Commodity *</label>
+                                <select id="price-commodity" required>
+                                    <option value="">Select Commodity</option>
+                                    <option value="maize">Maize</option>
+                                    <option value="beans">Beans</option>
+                                    <option value="rice">Rice</option>
+                                    <option value="wheat">Wheat</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="price-region">Region *</label>
+                                <input type="text" id="price-region" placeholder="e.g., Kiambu" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="price-amount">Price (KES) *</label>
+                                <input type="number" id="price-amount" step="0.1" placeholder="45.5" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="price-unit">Unit</label>
+                                <select id="price-unit">
+                                    <option value="kg">Per Kg</option>
+                                    <option value="bag">Per Bag</option>
+                                    <option value="ton">Per Ton</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="price-market">Market Name</label>
+                            <input type="text" id="price-market" placeholder="e.g., Githurai Market">
+                        </div>
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-paper-plane"></i> Submit Price
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tips Section -->
+        <section id="tips" class="section">
+            <div class="container">
+                <h2><i class="fas fa-lightbulb"></i> Agronomy Tips</h2>
+                
+                <!-- Tips Filters -->
+                <div class="filters">
+                    <div class="filter-group">
+                        <label for="tip-crop-filter">Crop:</label>
+                        <select id="tip-crop-filter">
+                            <option value="">All Crops</option>
+                            <option value="maize">Maize</option>
+                            <option value="beans">Beans</option>
+                            <option value="rice">Rice</option>
+                            <option value="wheat">Wheat</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="tip-region-filter">Region:</label>
+                        <select id="tip-region-filter">
+                            <option value="">All Regions</option>
+                            <option value="Kiambu">Kiambu</option>
+                            <option value="Nakuru">Nakuru</option>
+                            <option value="Meru">Meru</option>
+                            <option value="Kisumu">Kisumu</option>
+                        </select>
+                    </div>
+                    <button id="filter-tips" class="btn btn-primary">
+                        <i class="fas fa-search"></i> Filter Tips
+                    </button>
+                </div>
+
+                <!-- Tips List -->
+                <div class="tips-list" id="tips-list">
+                    <div class="loading" id="tips-loading">
+                        <i class="fas fa-spinner fa-spin"></i> Loading tips...
+                    </div>
+                </div>
+
+                <!-- Submit Tip Form -->
+                <div class="submit-tip">
+                    <h3><i class="fas fa-plus"></i> Share a Tip</h3>
+                    <form id="tip-form" class="form">
+                        <div class="form-group">
+                            <label for="tip-title">Title *</label>
+                            <input type="text" id="tip-title" placeholder="e.g., Watering Schedule" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="tip-content">Content *</label>
+                            <textarea id="tip-content" rows="4" placeholder="Share your farming knowledge..." required></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="tip-crop">Crop</label>
+                                <select id="tip-crop">
+                                    <option value="">Select Crop</option>
+                                    <option value="maize">Maize</option>
+                                    <option value="beans">Beans</option>
+                                    <option value="rice">Rice</option>
+                                    <option value="wheat">Wheat</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="tip-region">Region</label>
+                                <input type="text" id="tip-region" placeholder="e.g., Kiambu">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-paper-plane"></i> Share Tip
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Marketplace Section -->
+        <section id="marketplace" class="section">
+            <div class="container">
+                <h2><i class="fas fa-store"></i> Marketplace</h2>
+                <div class="marketplace-content">
+                    <div class="loading" id="marketplace-loading">
+                        <i class="fas fa-spinner fa-spin"></i> Loading marketplace...
+                    </div>
+                    <div id="marketplace-products"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reminders Section -->
+        <section id="reminders" class="section">
+            <div class="container">
+                <h2><i class="fas fa-bell"></i> Reminders</h2>
+                <div class="reminders-content">
+                    <div class="loading" id="reminders-loading">
+                        <i class="fas fa-spinner fa-spin"></i> Loading reminders...
+                    </div>
+                    <div id="reminders-list"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Loading...</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
